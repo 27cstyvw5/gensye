@@ -1,0 +1,68 @@
+{
+  "format_version": 1,
+  "status": "phase-1 executable assurance vectors; not a release artifact",
+  "provenance": {
+    "written_spec": "docs/consensus-spec-v1.md",
+    "reference_implementation": "tests/consensus_assurance_phase1.rs",
+    "arithmetic": "Rust num-bigint BigUint/BigInt; no floating-point expected values",
+    "property_seed_hex": "47594e5359455031",
+    "asert_normative_spec": "docs/asert-normative-specification.md",
+    "asert_independent_oracle": "scripts/asert_reference_oracle.mjs",
+    "asert_independent_vectors": "test-vectors/phase1-asert-vectors.json"
+  },
+  "target_representation": {
+    "encoding": "exactly 32 raw big-endian bytes in header bytes 84..116",
+    "compact_bits": "not part of Gensye consensus",
+    "pow_rule": "unsigned_big_endian_hash <= unsigned_big_endian_target"
+  },
+  "immutable_mainnet": {
+    "network_id": "gensye-mainnet-v1",
+    "magic_hex": "474d414e",
+    "genesis_hash": "000000087bfa6db2de961cecb63e0c3059ba47b2ac517bac6fb156f94b1f8d5a",
+    "block_1_hash": "0000000c1dad9e6eda4f3d7e84a34d392a71daf04d86bbd907262821e8eb119f",
+    "pow_limit": "0000000d1e41343ab9c4f3fdb24878d6ce397cff86be3acca7b880f1ac1700c9",
+    "asert_activation_height": 20,
+    "asert_half_life_seconds": 21600,
+    "linear_activation_height": 20,
+    "founder_allocation_base_units": 12000000000000000
+  },
+  "pow_boundaries": [
+    {"case_id": "zero_equals_zero", "hash": "00", "target": "00", "valid": true},
+    {"case_id": "one_above_zero", "hash": "01", "target": "00", "valid": false},
+    {"case_id": "equal_target", "hash": "64", "target": "64", "valid": true},
+    {"case_id": "one_above_target", "hash": "65", "target": "64", "valid": false}
+  ],
+  "asert_q16_vectors": [
+    {"case_id": "continuity", "drift_seconds": 0, "target": "000000000d1e41343ab9c4f3fdb24878d6ce397cff86be3acca7b880f1ac1700"},
+    {"case_id": "positive_600", "drift_seconds": 600, "target": "000000000d5fb11f7c42b59f72cacacc5995bc31c40d615db7f699244ce19e6e"},
+    {"case_id": "negative_600", "drift_seconds": -600, "target": "000000000cde6163bde9d36a7fab7fe2f66c4e5a14648ca58b5a39d911d35a92"},
+    {"case_id": "positive_3600", "drift_seconds": 3600, "target": "000000000eb9d672016c497764ea021aa621bfc8b157e1cb417cc6bdbf4a8e51"},
+    {"case_id": "negative_3600", "drift_seconds": -3600, "target": "000000000bb03377c1cd1230a74c901b8ee039efd40a75d192e5f65fff946574"}
+  ],
+  "linear_vectors": [
+    {"height": 0, "subsidy_base_units": 0},
+    {"height": 19, "subsidy_base_units": 50000000000},
+    {"height": 20, "subsidy_base_units": 50000000000},
+    {"height": 21, "subsidy_base_units": 49999985795},
+    {"height": 1760000, "subsidy_base_units": 25000007102},
+    {"height": 3519980, "subsidy_base_units": 14205},
+    {"height": 3519981, "subsidy_base_units": 0}
+  ],
+  "activation_path_vectors": [
+    {
+      "case_id": "mtp_windows_anchor_19_parent_25",
+      "chain": "heights 0..=25, timestamp = 1000000 + 600 * height + offset, target = anchor_target",
+      "timestamp_offset_secs": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6000, 6000, 6000, 0, 20000, 0],
+      "median_time_past_blocks": 11,
+      "anchor_height": 19,
+      "anchor_median_time_past": 1008400,
+      "parent_height": 25,
+      "parent_median_time_past": 1013800,
+      "anchor_target": "000000000d1e41343ab9c4f3fdb24878d6ce397cff86be3acca7b880f1ac1700",
+      "expected_target": "000000000de64e96973955ef868f274a099a0269b1bf850fcd58b63ea011975e",
+      "expected_before_activation": "pow_limit (19 previous blocks are inside the retarget window)",
+      "expected_at_activation": "anchor_target (height 20 makes the parent the anchor, so drift is zero)",
+      "independent_value_source": "separate BigInt implementation, pinned in the test"
+    }
+  ]
+}

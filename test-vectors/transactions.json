@@ -1,0 +1,231 @@
+{
+  "activation_state": {
+    "MAINNET_LINEAR_DECAY_ACTIVATION_HEIGHT": null
+  },
+  "coinbase_vectors": [
+    {
+      "encoded_hex": "01000000010000000034000000000000000000000047656e73796520436861696e20e280942047656e6573697320e28094203036204f63746f6265722032303236ffffffff0100000000004eb9efa12a001400000027e507f2a58229d04675ea3e7c9d85e7f7740cf30000000000000000",
+      "inputs": [
+        {
+          "previous_output": null,
+          "sequence": 4294967295,
+          "unlocking_data_hex": "000000000000000047656e73796520436861696e20e280942047656e6573697320e28094203036204f63746f6265722032303236"
+        }
+      ],
+      "lock_time": 0,
+      "name": "genesis_coinbase",
+      "outputs": [
+        {
+          "recipient_hex": "27e507f2a58229d04675ea3e7c9d85e7f7740cf3",
+          "value_base_units": 12000000000000000
+        }
+      ],
+      "txid": "e75ad055a27b60a8eac993c1e72edcca8dea2e99650af7a8f95aab1c4493861f",
+      "version": 1
+    },
+    {
+      "encoded_hex": "010000000100000000080000000100000000000000ffffffff010000000100000000000000050000006d696e65720000000000000000",
+      "inputs": [
+        {
+          "previous_output": null,
+          "sequence": 4294967295,
+          "unlocking_data_hex": "0100000000000000"
+        }
+      ],
+      "lock_time": 0,
+      "name": "unit_reward_height_1_miner_fixture",
+      "outputs": [
+        {
+          "recipient_hex": "6d696e6572",
+          "value_base_units": 1
+        }
+      ],
+      "txid": "191e8d1690cf62be5638069ebdb4d2a7dc0090f2ba67d396a2e0f44051beb162",
+      "version": 1
+    }
+  ],
+  "format_version": 1,
+  "negative_decode_vectors": [
+    {
+      "base_vector": "unit_reward_height_1_miner_fixture",
+      "case": "transaction_with_trailing_byte",
+      "expected_error": "TrailingBytes",
+      "mutation": "append 00"
+    },
+    {
+      "base_vector": "unit_reward_height_1_miner_fixture",
+      "case": "transaction_truncated_last_byte",
+      "expected_error": "Truncated",
+      "mutation": "remove final byte"
+    },
+    {
+      "case": "invalid_optional_outpoint_flag",
+      "expected_error": "InvalidFlag",
+      "flag_hex": "02"
+    }
+  ],
+  "network": "mainnet",
+  "network_id": "gensye-mainnet-v1",
+  "ordinary_transaction_vectors": [
+    {
+      "encoded_hex": "010000000100000001e75ad055a27b60a8eac993c1e72edcca8dea2e99650af7a8f95aab1c4493861f000000002200000047454e5359452d564543544f522d554e5349474e45442d504c414345484f4c444552feffffff01000000e80300000000000014000000751e76e8199196d454941c45d1b3a323f1433bd60000000000000000",
+      "expected_validation_status": "pending_valid_signature_fixture",
+      "inputs": [
+        {
+          "previous_output": {
+            "output_index": 0,
+            "txid": "e75ad055a27b60a8eac993c1e72edcca8dea2e99650af7a8f95aab1c4493861f"
+          },
+          "sequence": 4294967294,
+          "unlocking_data_hex": "47454e5359452d564543544f522d554e5349474e45442d504c414345484f4c444552"
+        }
+      ],
+      "lock_time": 0,
+      "name": "canonical_structural_unsigned_spend",
+      "outputs": [
+        {
+          "recipient_hex": "751e76e8199196d454941c45d1b3a323f1433bd6",
+          "value_base_units": 1000
+        }
+      ],
+      "pending_reason": "Incomplete reference case: exact signature fixture not supplied here. No executed result is asserted.",
+      "txid": "82b6d26f481f5fa67aa429a18cb4a8105a0b76dac237d2383eeef0797065ec0d",
+      "version": 1
+    }
+  ],
+  "permanent_mainnet_genesis_hash": "000000087bfa6db2de961cecb63e0c3059ba47b2ac517bac6fb156f94b1f8d5a",
+  "serialization": "u32 version; u32 input_count; per input: u8 optional-outpoint flag, optional 32-byte txid + u32 index, u32 unlocking length + bytes, u32 sequence; u32 output_count; per output: u64 value, u32 recipient length + bytes; u64 lock_time",
+  "sighash_all_v1": {
+    "byte_level_structural_vector": {
+      "base_vector": "canonical_structural_unsigned_spend",
+      "digest": "9e767a6a6378a20d998d2b07f06463c3289704258558cb8cda20d38e7ab21b3b",
+      "expected_validity": "digest_only_unsigned_structural_vector",
+      "input_index": 0,
+      "previous_outputs": [
+        {
+          "recipient_hex": "27e507f2a58229d04675ea3e7c9d85e7f7740cf3",
+          "value_base_units": 12000000000000000
+        }
+      ],
+      "sighash_mode_u32": 1,
+      "signing_preimage_hex": "47454e5359452d534947484153482d414c4c2d5631474d414e0100000001000000e75ad055a27b60a8eac993c1e72edcca8dea2e99650af7a8f95aab1c4493861f0000000000004eb9efa12a001400000027e507f2a58229d04675ea3e7c9d85e7f7740cf3feffffff01000000e80300000000000014000000751e76e8199196d454941c45d1b3a323f1433bd600000000000000000000000001000000"
+    },
+    "committed_fields": [
+      "domain separator",
+      "network magic",
+      "transaction version",
+      "all inputs previous txid/index/output value/output recipient/sequence",
+      "all outputs value/recipient",
+      "lock_time",
+      "signing input index",
+      "sighash mode"
+    ],
+    "domain_separator_ascii": "GENSYE-SIGHASH-ALL-V1",
+    "mutation_vectors": [
+      {
+        "case": "outpoint_changes_digest",
+        "digest": "2fc1bf65b747ef65f5af67c2be5292863e20af9a2563e796680e6a733d068efb",
+        "digest_differs_from_base": true,
+        "signing_preimage_hex": "47454e5359452d534947484153482d414c4c2d5631474d414e010000000100000003030303030303030303030303030303030303030303030303030303030303030000000000004eb9efa12a001400000027e507f2a58229d04675ea3e7c9d85e7f7740cf3feffffff01000000e80300000000000014000000751e76e8199196d454941c45d1b3a323f1433bd600000000000000000000000001000000"
+      },
+      {
+        "case": "previous_output_amount_changes_digest",
+        "digest": "ddb74661be578cec0bf6da2f553a7ad0997287c1d8c50ecedbe6200b71daad4f",
+        "digest_differs_from_base": true,
+        "signing_preimage_hex": "47454e5359452d534947484153482d414c4c2d5631474d414e0100000001000000e75ad055a27b60a8eac993c1e72edcca8dea2e99650af7a8f95aab1c4493861f0000000001004eb9efa12a001400000027e507f2a58229d04675ea3e7c9d85e7f7740cf3feffffff01000000e80300000000000014000000751e76e8199196d454941c45d1b3a323f1433bd600000000000000000000000001000000"
+      },
+      {
+        "case": "previous_output_recipient_changes_digest",
+        "digest": "4bf83b2e7e73b9547e6513144013be2e2c29a7e14eae02b508001815e4adcc4c",
+        "digest_differs_from_base": true,
+        "signing_preimage_hex": "47454e5359452d534947484153482d414c4c2d5631474d414e0100000001000000e75ad055a27b60a8eac993c1e72edcca8dea2e99650af7a8f95aab1c4493861f0000000000004eb9efa12a0014000000751e76e8199196d454941c45d1b3a323f1433bd6feffffff01000000e80300000000000014000000751e76e8199196d454941c45d1b3a323f1433bd600000000000000000000000001000000"
+      },
+      {
+        "case": "output_order_changes_digest",
+        "digest": "3b994e5a035c93f0aeecb5877bf5bb5d07b7958eec3e5ffaf2925140fdb5dc92",
+        "digest_differs_from_base": true,
+        "signing_preimage_hex": "47454e5359452d534947484153482d414c4c2d5631474d414e0100000001000000e75ad055a27b60a8eac993c1e72edcca8dea2e99650af7a8f95aab1c4493861f0000000000004eb9efa12a001400000027e507f2a58229d04675ea3e7c9d85e7f7740cf3feffffff02000000d0070000000000001400000027e507f2a58229d04675ea3e7c9d85e7f7740cf3e80300000000000014000000751e76e8199196d454941c45d1b3a323f1433bd600000000000000000000000001000000"
+      },
+      {
+        "case": "network_magic_changes_digest",
+        "digest": "eab5bc945ed8db8f20562be6b30cb80b6f608661dfbcf423adb941931fc1c595",
+        "digest_differs_from_base": true,
+        "network_magic_hex": "4445564e",
+        "signing_preimage_hex": "47454e5359452d534947484153482d414c4c2d56314445564e0100000001000000e75ad055a27b60a8eac993c1e72edcca8dea2e99650af7a8f95aab1c4493861f0000000000004eb9efa12a001400000027e507f2a58229d04675ea3e7c9d85e7f7740cf3feffffff01000000e80300000000000014000000751e76e8199196d454941c45d1b3a323f1433bd600000000000000000000000001000000"
+      }
+    ],
+    "network_magic_hex": "474d414e",
+    "pinned_digest_from_committed_test": {
+      "digest": "786c59e4967fa99abc38bed80bacbd7a82d575fea0f46ce420aa5d817b4a8862",
+      "full_fixture_status": "pending_rust_wallet_fixture_execution",
+      "test": "tests/milestone2.rs::signing_preimage_has_fixed_digest_vector"
+    },
+    "sighash_mode_u32": 1
+  },
+  "signature_vectors": {
+    "compressed_public_key_hex": "0279be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798",
+    "digest_hex": "9e767a6a6378a20d998d2b07f06463c3289704258558cb8cda20d38e7ab21b3b",
+    "pending_items": [
+      "compact_64_byte_low_s_signature",
+      "high_s_equivalent_rejection",
+      "mutated_digest_verification_false",
+      "wrong_public_key_verification_false"
+    ],
+    "pending_reason": "Incomplete reference case: exact signature fixture not supplied here. No executed result is asserted.",
+    "status": "pending"
+  },
+  "status": "Reference transaction vectors; incomplete cases are marked pending.",
+  "title": "Transaction and sighash vectors",
+  "transaction_mutation_vectors": {
+    "base_serialized_hex": "010000000100000001e75ad055a27b60a8eac993c1e72edcca8dea2e99650af7a8f95aab1c4493861f000000002200000047454e5359452d564543544f522d554e5349474e45442d504c414345484f4c444552feffffff01000000e80300000000000014000000751e76e8199196d454941c45d1b3a323f1433bd60000000000000000",
+    "base_txid": "82b6d26f481f5fa67aa429a18cb4a8105a0b76dac237d2383eeef0797065ec0d",
+    "base_vector": "canonical_structural_unsigned_spend",
+    "evidence": "tests/milestone2.rs::txid_commits_to_every_consensus_transaction_field",
+    "vectors": [
+      {
+        "case": "input_outpoint_hash_changes_txid",
+        "mutation": "set input 0 previous txid to 0x03 repeated",
+        "serialized_hex": "0100000001000000010303030303030303030303030303030303030303030303030303030303030303000000002200000047454e5359452d564543544f522d554e5349474e45442d504c414345484f4c444552feffffff01000000e80300000000000014000000751e76e8199196d454941c45d1b3a323f1433bd60000000000000000",
+        "txid": "73f35d0345da4aa99305375a6192b1bb3b10f952049e46191daef6d68cf93d77",
+        "txid_differs_from_base": true
+      },
+      {
+        "case": "output_recipient_changes_txid",
+        "mutation": "replace output 0 recipient with founder public-key-hash",
+        "serialized_hex": "010000000100000001e75ad055a27b60a8eac993c1e72edcca8dea2e99650af7a8f95aab1c4493861f000000002200000047454e5359452d564543544f522d554e5349474e45442d504c414345484f4c444552feffffff01000000e8030000000000001400000027e507f2a58229d04675ea3e7c9d85e7f7740cf30000000000000000",
+        "txid": "beb126023bbb58d28d43d4af390f0dca7352fe84d3fc56242c5cc627ce39d371",
+        "txid_differs_from_base": true
+      },
+      {
+        "case": "output_amount_changes_txid",
+        "mutation": "increase output 0 amount by one base unit",
+        "serialized_hex": "010000000100000001e75ad055a27b60a8eac993c1e72edcca8dea2e99650af7a8f95aab1c4493861f000000002200000047454e5359452d564543544f522d554e5349474e45442d504c414345484f4c444552feffffff01000000e90300000000000014000000751e76e8199196d454941c45d1b3a323f1433bd60000000000000000",
+        "txid": "2230b9d819c7192f038df1c90eea498612d3121e9ec2184f24645f949e8186a7",
+        "txid_differs_from_base": true
+      },
+      {
+        "case": "signature_unlocking_bytes_change_txid",
+        "mutation": "replace unlocking data bytes",
+        "serialized_hex": "010000000100000001e75ad055a27b60a8eac993c1e72edcca8dea2e99650af7a8f95aab1c4493861f000000002500000047454e5359452d564543544f522d4348414e4745442d5349474e41545552452d4259544553feffffff01000000e80300000000000014000000751e76e8199196d454941c45d1b3a323f1433bd60000000000000000",
+        "txid": "e1c35eb82dd0b6f01818410d6aea66690c0636a760071b13a4c46dc7d9684178",
+        "txid_differs_from_base": true
+      },
+      {
+        "base_serialized_hex": "010000000200000001e75ad055a27b60a8eac993c1e72edcca8dea2e99650af7a8f95aab1c4493861f000000002200000047454e5359452d564543544f522d554e5349474e45442d504c414345484f4c444552feffffff010404040404040404040404040404040404040404040404040404040404040404010000002200000047454e5359452d564543544f522d554e5349474e45442d504c414345484f4c444552feffffff01000000e80300000000000014000000751e76e8199196d454941c45d1b3a323f1433bd60000000000000000",
+        "base_txid": "7447e849b568dd3df1e4f935b37f85860f41d9676d73bc3d4932918fa0b87c5e",
+        "case": "input_order_changes_txid",
+        "mutated_serialized_hex": "0100000002000000010404040404040404040404040404040404040404040404040404040404040404010000002200000047454e5359452d564543544f522d554e5349474e45442d504c414345484f4c444552feffffff01e75ad055a27b60a8eac993c1e72edcca8dea2e99650af7a8f95aab1c4493861f000000002200000047454e5359452d564543544f522d554e5349474e45442d504c414345484f4c444552feffffff01000000e80300000000000014000000751e76e8199196d454941c45d1b3a323f1433bd60000000000000000",
+        "mutated_txid": "667b49e5e94b3bbcbc0e8e3d5a6324ca3ae04ba66dd42062088df0191c796a6b",
+        "txid_differs_from_base": true
+      },
+      {
+        "base_serialized_hex": "010000000100000001e75ad055a27b60a8eac993c1e72edcca8dea2e99650af7a8f95aab1c4493861f000000002200000047454e5359452d564543544f522d554e5349474e45442d504c414345484f4c444552feffffff02000000e80300000000000014000000751e76e8199196d454941c45d1b3a323f1433bd6d0070000000000001400000027e507f2a58229d04675ea3e7c9d85e7f7740cf30000000000000000",
+        "base_txid": "7e1cbff4456039036d8f526f104689c728f1d6a1fcb44e572bb5557cf239146f",
+        "case": "output_order_changes_txid",
+        "mutated_serialized_hex": "010000000100000001e75ad055a27b60a8eac993c1e72edcca8dea2e99650af7a8f95aab1c4493861f000000002200000047454e5359452d564543544f522d554e5349474e45442d504c414345484f4c444552feffffff02000000d0070000000000001400000027e507f2a58229d04675ea3e7c9d85e7f7740cf3e80300000000000014000000751e76e8199196d454941c45d1b3a323f1433bd60000000000000000",
+        "mutated_txid": "b83fdcd9be429f0e788ff5ee15e4b4f9f8d21ae1231c89bf0c3e394a6f51cd01",
+        "txid_differs_from_base": true
+      }
+    ]
+  }
+}

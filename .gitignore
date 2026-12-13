@@ -1,0 +1,11 @@
+/target/
+/miner/target/
+*.log
+.DS_Store
+Thumbs.db
+__pycache__/
+/wallets/
+*.wallet
+/data/
+*.redb
+.gensye-checkpoint-*.key

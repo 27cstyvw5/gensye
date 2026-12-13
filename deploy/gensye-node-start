@@ -1,0 +1,37 @@
+#!/usr/bin/env bash
+# Installed as /usr/local/lib/gensye/gensye-node-start (root:root, mode 0755).
+# Bootstrap configuration is deliberately separate from the unit so an endpoint
+# can be authorized per deployment without modifying the binary or a tracked
+# template.  Each non-comment line is exactly one HOST:PORT or [IPv6]:PORT.
+set -euo pipefail
+
+readonly NODE_BINARY=/usr/local/bin/gensye-node
+readonly PEERS_FILE=/etc/gensye/node3-peers.conf
+
+die() {
+    printf 'gensye-node startup refused: %s\n' "$*" >&2
+    exit 64
+}
+
+[[ -x "$NODE_BINARY" ]] || die "missing executable $NODE_BINARY"
+[[ -f "$PEERS_FILE" && -r "$PEERS_FILE" ]] || die "missing readable bootstrap file $PEERS_FILE"
+
+peers=()
+while IFS= read -r peer || [[ -n "$peer" ]]; do
+    [[ -z "$peer" || "$peer" == \#* ]] && continue
+    [[ "$peer" != *[[:space:]]* ]] || die "bootstrap endpoint contains whitespace"
+
+    port="${peer##*:}"
+    host="${peer%:*}"
+    [[ "$port" =~ ^[0-9]{1,5}$ ]] || die "invalid bootstrap port in '$peer'"
+    (( 10#$port >= 1 && 10#$port <= 65535 )) || die "bootstrap port out of range in '$peer'"
+    if [[ "$host" == *:* ]]; then
+        [[ "$host" =~ ^\[[0-9A-Fa-f:.]+\]$ ]] || die "invalid bracketed IPv6 endpoint '$peer'"
+    else
+        [[ "$host" =~ ^[A-Za-z0-9]([A-Za-z0-9.-]*[A-Za-z0-9])?$ ]] || die "invalid hostname or IPv4 endpoint '$peer'"
+    fi
+    peers+=(--peer "$peer")
+done <"$PEERS_FILE"
+
+(( ${#peers[@]} > 0 )) || die "no bootstrap endpoints in $PEERS_FILE"
+exec "$NODE_BINARY" "$@" "${peers[@]}"

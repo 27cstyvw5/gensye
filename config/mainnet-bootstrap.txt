@@ -1,0 +1,5 @@
+# gensye-bootstrap-v1
+# Initial MAINNET contact maintained in the installation inventory.
+# Temporary MAINNET contact. Operators can replace it with independent routes.
+56.228.133.143:8336
+# end gensye-bootstrap-v1

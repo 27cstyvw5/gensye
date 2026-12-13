@@ -1,0 +1,84 @@
+{
+  "activation_state": {
+    "MAINNET_ASERT_ACTIVATION_HEIGHT": 20,
+    "MAINNET_ASERT_HALF_LIFE_SECS": 21600,
+    "MAINNET_LINEAR_DECAY_ACTIVATION_HEIGHT": 20,
+    "MAINNET_TERMINAL_ZERO_REWARD_COINBASE_ACTIVATION_HEIGHT": 3519981
+  },
+  "current_monetary_vectors": "test-vectors/monetary-active.json",
+  "files": [
+    {
+      "path": "test-vectors/hash-address.json",
+      "purpose": "hashing, Hash256 display, base58 address prefix/checksum"
+    },
+    {
+      "path": "test-vectors/genesis.json",
+      "purpose": "permanent MAINNET genesis construction and block bytes"
+    },
+    {
+      "path": "test-vectors/transactions.json",
+      "purpose": "transaction serialization, txid, coinbase, sighash algorithm evidence"
+    },
+    {
+      "path": "test-vectors/blocks-merkle.json",
+      "purpose": "block header, block object encoding, merkle roots, block 1 fixture"
+    },
+    {
+      "path": "test-vectors/monetary.json",
+      "purpose": "Historical pre-activation fixed schedule and inactive linear-decay reference; not the current MAINNET monetary policy.",
+      "status": "historical-superseded"
+    },
+    {
+      "path": "test-vectors/monetary-active.json",
+      "purpose": "Active MAINNET monetary schedule, supply bounds and terminal-height vectors, independently derived using exact integer arithmetic.",
+      "status": "current"
+    },
+    {
+      "path": "test-vectors/pow-difficulty.json",
+      "purpose": "PoW comparison and retarget boundary vectors"
+    },
+    {
+      "path": "test-vectors/chainwork-forkchoice.json",
+      "purpose": "target work, cumulative work, fork-choice policy examples"
+    },
+    {
+      "path": "test-vectors/validation-errors.json",
+      "purpose": "negative consensus validation cases and expected error names"
+    }
+  ],
+  "format_version": 1,
+  "network": "mainnet",
+  "network_id": "gensye-mainnet-v1",
+  "pending_values_policy": "Entries marked pending are incomplete reference cases; they are not executed conformance results.",
+  "permanent_mainnet_genesis_hash": "000000087bfa6db2de961cecb63e0c3059ba47b2ac517bac6fb156f94b1f8d5a",
+  "provenance": {
+    "current_derivation": "Independent exact integer arithmetic; see monetary-active.json.",
+    "historical_note": "monetary.json records a superseded fixed schedule (500 GEN through height 1,760,000, zero afterwards; linear decay activation null). It is not the current MAINNET schedule.",
+    "superseded_files": [
+      "test-vectors/monetary.json"
+    ]
+  },
+  "source_test_map": {
+    "block_merkle": [
+      "src/block.rs::odd_merkle_level_duplicates_last_hash"
+    ],
+    "genesis": [
+      "src/chain.rs::mainnet_genesis_is_frozen"
+    ],
+    "hash_address": [
+      "src/hash.rs tests",
+      "src/address.rs tests"
+    ],
+    "monetary": [
+      "src/consensus.rs::legacy_fixed_subsidy_reaches_exact_cap",
+      "src/consensus.rs::linear_decay_schedule_matches_endpoint_arithmetic",
+      "src/consensus.rs::linear_decay_schedule_is_monotonic_and_sums_exactly",
+      "src/consensus.rs::linear_decay_boundary_inputs_fail_closed"
+    ],
+    "transaction_txid": [
+      "src/transaction.rs::coinbase_encoding_and_txid_are_deterministic"
+    ]
+  },
+  "status": "Public reference vectors; historical cases are identified separately and are not current rule assertions.",
+  "title": "Gensye Chain consensus vector bundle index (current active MAINNET vectors + historical evidence)"
+}

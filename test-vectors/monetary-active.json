@@ -1,0 +1,436 @@
+{
+  "activation_state": {
+    "MAINNET_ASERT_ACTIVATION_HEIGHT": 20,
+    "MAINNET_ASERT_HALF_LIFE_SECS": 21600,
+    "MAINNET_LINEAR_DECAY_ACTIVATION_HEIGHT": 20,
+    "MAINNET_TERMINAL_ZERO_REWARD_COINBASE_ACTIVATION_HEIGHT": 3519981
+  },
+  "active_schedule": {
+    "formula": "slot = height - A + 1; cumulative(slot) = floor(I * slot * (2*N - slot - 1) / (2*(N-1))); subsidy = cumulative(slot) - cumulative(slot-1); zero above slot N",
+    "historical_slots": 19,
+    "initial_subsidy_base_units": 50000000000,
+    "linear_decay_activation_height": 20,
+    "linear_decay_reference_slots": 3520000,
+    "n_remaining_slots": 3519962,
+    "type": "FixedThenLinearDecay",
+    "vectors": [
+      {
+        "cumulative_mined_base_units": 0,
+        "cumulative_supply_base_units": 12000000000000000,
+        "derivation": "height 0: consensus genesis slot, no block subsidy",
+        "expected_subsidy_base_units": 0,
+        "expected_subsidy_gen": "0.00000000",
+        "height": 0,
+        "remaining_unissued_base_units": 88000000000000000,
+        "slot": null
+      },
+      {
+        "cumulative_mined_base_units": 50000000000,
+        "cumulative_supply_base_units": 12000050000000000,
+        "derivation": "height < 20: historical fixed-until-cap branch = I",
+        "expected_subsidy_base_units": 50000000000,
+        "expected_subsidy_gen": "500.00000000",
+        "height": 1,
+        "remaining_unissued_base_units": 87999950000000000,
+        "slot": null
+      },
+      {
+        "cumulative_mined_base_units": 950000000000,
+        "cumulative_supply_base_units": 12000950000000000,
+        "derivation": "height < 20: historical fixed-until-cap branch = I",
+        "expected_subsidy_base_units": 50000000000,
+        "expected_subsidy_gen": "500.00000000",
+        "height": 19,
+        "remaining_unissued_base_units": 87999050000000000,
+        "slot": null
+      },
+      {
+        "cumulative_mined_base_units": 1000000000000,
+        "cumulative_supply_base_units": 12001000000000000,
+        "derivation": "C(1) - C(0)",
+        "expected_subsidy_base_units": 50000000000,
+        "expected_subsidy_gen": "500.00000000",
+        "height": 20,
+        "remaining_unissued_base_units": 87999000000000000,
+        "slot": 1
+      },
+      {
+        "cumulative_mined_base_units": 1049999985795,
+        "cumulative_supply_base_units": 12001049999985795,
+        "derivation": "C(2) - C(1)",
+        "expected_subsidy_base_units": 49999985795,
+        "expected_subsidy_gen": "499.99985795",
+        "height": 21,
+        "remaining_unissued_base_units": 87998950000014205,
+        "slot": 2
+      },
+      {
+        "cumulative_mined_base_units": 1099999957385,
+        "cumulative_supply_base_units": 12001099999957385,
+        "derivation": "C(3) - C(2)",
+        "expected_subsidy_base_units": 49999971590,
+        "expected_subsidy_gen": "499.99971590",
+        "height": 22,
+        "remaining_unissued_base_units": 87998900000042615,
+        "slot": 3
+      },
+      {
+        "cumulative_mined_base_units": 4999953976762,
+        "cumulative_supply_base_units": 12004999953976762,
+        "derivation": "C(81) - C(80)",
+        "expected_subsidy_base_units": 49998863623,
+        "expected_subsidy_gen": "499.98863623",
+        "height": 100,
+        "remaining_unissued_base_units": 87995000046023238,
+        "slot": 81
+      },
+      {
+        "cumulative_mined_base_units": 66000243750001775,
+        "cumulative_supply_base_units": 78000243750001775,
+        "derivation": "C(1759981) - C(1759980)",
+        "expected_subsidy_base_units": 25000007102,
+        "expected_subsidy_gen": "250.00007102",
+        "height": 1760000,
+        "remaining_unissued_base_units": 21999756249998225,
+        "slot": 1759981
+      },
+      {
+        "cumulative_mined_base_units": 66000268749994673,
+        "cumulative_supply_base_units": 78000268749994673,
+        "derivation": "C(1759982) - C(1759981)",
+        "expected_subsidy_base_units": 24999992898,
+        "expected_subsidy_gen": "249.99992898",
+        "height": 1760001,
+        "remaining_unissued_base_units": 21999731250005327,
+        "slot": 1759982
+      },
+      {
+        "cumulative_mined_base_units": 87999999999957385,
+        "cumulative_supply_base_units": 99999999999957385,
+        "derivation": "C(3519959) - C(3519958)",
+        "expected_subsidy_base_units": 42614,
+        "expected_subsidy_gen": "0.00042614",
+        "height": 3519978,
+        "remaining_unissued_base_units": 42615,
+        "slot": 3519959
+      },
+      {
+        "cumulative_mined_base_units": 87999999999985795,
+        "cumulative_supply_base_units": 99999999999985795,
+        "derivation": "C(3519960) - C(3519959)",
+        "expected_subsidy_base_units": 28410,
+        "expected_subsidy_gen": "0.00028410",
+        "height": 3519979,
+        "remaining_unissued_base_units": 14205,
+        "slot": 3519960
+      },
+      {
+        "cumulative_mined_base_units": 88000000000000000,
+        "cumulative_supply_base_units": 100000000000000000,
+        "derivation": "C(3519961) - C(3519960)",
+        "expected_subsidy_base_units": 14205,
+        "expected_subsidy_gen": "0.00014205",
+        "height": 3519980,
+        "remaining_unissued_base_units": 0,
+        "slot": 3519961
+      },
+      {
+        "cumulative_mined_base_units": 88000000000000000,
+        "cumulative_supply_base_units": 100000000000000000,
+        "derivation": "C(3519962) - C(3519961)",
+        "expected_subsidy_base_units": 0,
+        "expected_subsidy_gen": "0.00000000",
+        "height": 3519981,
+        "remaining_unissued_base_units": 0,
+        "slot": 3519962
+      },
+      {
+        "cumulative_mined_base_units": 88000000000000000,
+        "cumulative_supply_base_units": 100000000000000000,
+        "derivation": "slot 3519963 > N=3519962: zero",
+        "expected_subsidy_base_units": 0,
+        "expected_subsidy_gen": "0.00000000",
+        "height": 3519982,
+        "remaining_unissued_base_units": 0,
+        "slot": 3519963
+      },
+      {
+        "cumulative_mined_base_units": 88000000000000000,
+        "cumulative_supply_base_units": 100000000000000000,
+        "derivation": "slot 3519964 > N=3519962: zero",
+        "expected_subsidy_base_units": 0,
+        "expected_subsidy_gen": "0.00000000",
+        "height": 3519983,
+        "remaining_unissued_base_units": 0,
+        "slot": 3519964
+      },
+      {
+        "cumulative_mined_base_units": 88000000000000000,
+        "cumulative_supply_base_units": 100000000000000000,
+        "derivation": "slot 4294967277 > N=3519962: zero",
+        "expected_subsidy_base_units": 0,
+        "expected_subsidy_gen": "0.00000000",
+        "height": 4294967296,
+        "remaining_unissued_base_units": 0,
+        "slot": 4294967277
+      },
+      {
+        "cumulative_mined_base_units": 88000000000000000,
+        "cumulative_supply_base_units": 100000000000000000,
+        "derivation": "slot 18446744073709551596 > N=3519962: zero",
+        "expected_subsidy_base_units": 0,
+        "expected_subsidy_gen": "0.00000000",
+        "height": 18446744073709551615,
+        "remaining_unissued_base_units": 0,
+        "slot": 18446744073709551596
+      }
+    ]
+  },
+  "amount_unit": {
+    "base_units_per_gen": 100000000,
+    "decimal_places": 8
+  },
+  "derivation": {
+    "method": "independent Python integer arithmetic: cumulative-floor formula with an independent carried-remainder recurrence cross-check for every height",
+    "normative_docs": [
+      "docs/consensus-spec-v1.md",
+      "docs/gips/GIP-0002.md"
+    ]
+  },
+  "format_version": 1,
+  "network": "mainnet",
+  "network_id": "gensye-mainnet-v1",
+  "status": "Active MAINNET monetary reference vectors",
+  "supply": {
+    "genesis_allocation_base_units": 12000000000000000,
+    "max_supply_base_units": 100000000000000000,
+    "max_supply_gen": "1000000000.00000000",
+    "mineable_supply_base_units": 88000000000000000
+  },
+  "supply_checks": {
+    "checks": [
+      {
+        "check": "closed-form == remainder recurrence at height 0",
+        "detail": "subsidy=0 recurrence=0",
+        "status": "PASS"
+      },
+      {
+        "check": "closed-form == remainder recurrence at height 1",
+        "detail": "subsidy=50000000000 recurrence=50000000000",
+        "status": "PASS"
+      },
+      {
+        "check": "closed-form == remainder recurrence at height 19",
+        "detail": "subsidy=50000000000 recurrence=50000000000",
+        "status": "PASS"
+      },
+      {
+        "check": "closed-form == remainder recurrence at height 20",
+        "detail": "subsidy=50000000000 recurrence=50000000000",
+        "status": "PASS"
+      },
+      {
+        "check": "closed-form == remainder recurrence at height 21",
+        "detail": "subsidy=49999985795 recurrence=49999985795",
+        "status": "PASS"
+      },
+      {
+        "check": "closed-form == remainder recurrence at height 22",
+        "detail": "subsidy=49999971590 recurrence=49999971590",
+        "status": "PASS"
+      },
+      {
+        "check": "closed-form == remainder recurrence at height 100",
+        "detail": "subsidy=49998863623 recurrence=49998863623",
+        "status": "PASS"
+      },
+      {
+        "check": "closed-form == remainder recurrence at height 1760000",
+        "detail": "subsidy=25000007102 recurrence=25000007102",
+        "status": "PASS"
+      },
+      {
+        "check": "closed-form == remainder recurrence at height 1760001",
+        "detail": "subsidy=24999992898 recurrence=24999992898",
+        "status": "PASS"
+      },
+      {
+        "check": "closed-form == remainder recurrence at height 3519978",
+        "detail": "subsidy=42614 recurrence=42614",
+        "status": "PASS"
+      },
+      {
+        "check": "closed-form == remainder recurrence at height 3519979",
+        "detail": "subsidy=28410 recurrence=28410",
+        "status": "PASS"
+      },
+      {
+        "check": "closed-form == remainder recurrence at height 3519980",
+        "detail": "subsidy=14205 recurrence=14205",
+        "status": "PASS"
+      },
+      {
+        "check": "closed-form == remainder recurrence at height 3519981",
+        "detail": "subsidy=0 recurrence=0",
+        "status": "PASS"
+      },
+      {
+        "check": "closed-form == remainder recurrence at height 3519982",
+        "detail": "subsidy=0 recurrence=0",
+        "status": "PASS"
+      },
+      {
+        "check": "closed-form == remainder recurrence at height 3519983",
+        "detail": "subsidy=0 recurrence=0",
+        "status": "PASS"
+      },
+      {
+        "check": "closed-form == remainder recurrence at height 4294967296",
+        "detail": "subsidy=0 recurrence=0",
+        "status": "PASS"
+      },
+      {
+        "check": "closed-form == remainder recurrence at height 18446744073709551615",
+        "detail": "subsidy=0 recurrence=0",
+        "status": "PASS"
+      },
+      {
+        "check": "reference slots",
+        "detail": "REFERENCE_SLOTS=3,520,000",
+        "status": "PASS"
+      },
+      {
+        "check": "historical slots",
+        "detail": "A-1=19",
+        "status": "PASS"
+      },
+      {
+        "check": "N remaining",
+        "detail": "3,520,000 - 2*19 = 3,519,962",
+        "status": "PASS"
+      },
+      {
+        "check": "initial subsidy at activation",
+        "detail": "subsidy(20)=50000000000",
+        "status": "PASS"
+      },
+      {
+        "check": "historical fixed heights 1..19",
+        "detail": "all heights 1..19 pay I",
+        "status": "PASS"
+      },
+      {
+        "check": "genesis height zero subsidy",
+        "detail": "subsidy(0)=0",
+        "status": "PASS"
+      },
+      {
+        "check": "mineable = I * historical + C(N)",
+        "detail": "88000000000000000",
+        "status": "PASS"
+      },
+      {
+        "check": "founder + issued = cap",
+        "detail": "120,000,000 + 9,500 + 879,990,500 = 1,000,000,000 GEN",
+        "status": "PASS"
+      },
+      {
+        "check": "sum of every nonzero-history subsidy equals mineable supply",
+        "detail": "sum(1..3519982)= 88000000000000000",
+        "status": "PASS"
+      },
+      {
+        "check": "final positive subsidy height",
+        "detail": "last positive = 3519980",
+        "status": "PASS"
+      },
+      {
+        "check": "final positive subsidy value",
+        "detail": "subsidy(3,519,980)=14205",
+        "status": "PASS"
+      },
+      {
+        "check": "zero subsidy at height 3519981",
+        "detail": "subsidy(3519981)=0",
+        "status": "PASS"
+      },
+      {
+        "check": "zero subsidy at height 3519982",
+        "detail": "subsidy(3519982)=0",
+        "status": "PASS"
+      },
+      {
+        "check": "zero subsidy at height 3519983",
+        "detail": "subsidy(3519983)=0",
+        "status": "PASS"
+      },
+      {
+        "check": "zero subsidy at height 4294967296",
+        "detail": "subsidy(4294967296)=0",
+        "status": "PASS"
+      },
+      {
+        "check": "zero subsidy at height 18446744073709551615",
+        "detail": "subsidy(18446744073709551615)=0",
+        "status": "PASS"
+      },
+      {
+        "check": "cumulative supply exactly reaches cap at final positive height",
+        "detail": "100000000000000000",
+        "status": "PASS"
+      },
+      {
+        "check": "remaining unissued at final positive height",
+        "detail": "zero",
+        "status": "PASS"
+      },
+      {
+        "check": "prior height still has 14,205 unissued base units",
+        "detail": "14205",
+        "status": "PASS"
+      },
+      {
+        "check": "height 21 subsidy",
+        "detail": "subsidy(21)=49999985795",
+        "status": "PASS"
+      },
+      {
+        "check": "height 100 subsidy",
+        "detail": "subsidy(100)=49998863623",
+        "status": "PASS"
+      },
+      {
+        "check": "height 1,760,000 subsidy",
+        "detail": "subsidy(1,760,000)=25000007102",
+        "status": "PASS"
+      },
+      {
+        "check": "height 1,760,001 subsidy is positive and recorded",
+        "detail": "subsidy(1,760,001)=24999992898 (derived exactly)",
+        "status": "PASS"
+      },
+      {
+        "check": "slot at final positive height",
+        "detail": "slot=3519961, N-1=3519961",
+        "status": "PASS"
+      },
+      {
+        "check": "slot at first zero height",
+        "detail": "slot=3519962, N=3519962",
+        "status": "PASS"
+      },
+      {
+        "check": "C(N) == C(N-1) (why slot N pays zero)",
+        "detail": "C(N)=87999050000000000",
+        "status": "PASS"
+      }
+    ],
+    "cumulative_supply_at_final_positive_height_base_units": 100000000000000000,
+    "final_positive_subsidy_base_units": 14205,
+    "final_positive_subsidy_height": 3519980,
+    "first_zero_subsidy_height": 3519981,
+    "historical_fixed_plus_linear_equals_mineable": true,
+    "remaining_unissued_at_final_positive_height_base_units": 0
+  },
+  "title": "CURRENT active MAINNET amount and emission schedule vectors"
+}

@@ -1,0 +1,85 @@
+{
+  "activation_state": {
+    "MAINNET_LINEAR_DECAY_ACTIVATION_HEIGHT": null
+  },
+  "block_header_encoding": "u32 version, u64 height, 32-byte previous hash, 32-byte merkle root, u64 timestamp, 32-byte full target, u64 nonce",
+  "format_version": 1,
+  "genesis_header": {
+    "encoded_hex": "0100000000000000000000000000000000000000000000000000000000000000000000000000000000000000e75ad055a27b60a8eac993c1e72edcca8dea2e99650af7a8f95aab1c4493861fc8f2c56a000000000000000d1e41343ab9c4f3fdb24878d6ce397cff86be3acca7b880f1ac1700c9e6c64a1800000000",
+    "hash": "000000087bfa6db2de961cecb63e0c3059ba47b2ac517bac6fb156f94b1f8d5a",
+    "height": 0,
+    "merkle_root": "e75ad055a27b60a8eac993c1e72edcca8dea2e99650af7a8f95aab1c4493861f",
+    "nonce": 407553766,
+    "previous_block_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+    "target": "0000000d1e41343ab9c4f3fdb24878d6ce397cff86be3acca7b880f1ac1700c9",
+    "timestamp": 1791357640,
+    "version": 1
+  },
+  "mainnet_block_1_fixture": {
+    "block_hash": "0000000c1dad9e6eda4f3d7e84a34d392a71daf04d86bbd907262821e8eb119f",
+    "coinbase_output_value_base_units": 50000000000,
+    "coinbase_output_value_gen": "500.00000000",
+    "coinbase_txid": "13ddec0176e266c5a1654edc20369d10b02a11b3c202d811af7cd89d577062f1",
+    "encoded_hex": "010000000100000000000000000000087bfa6db2de961cecb63e0c3059ba47b2ac517bac6fb156f94b1f8d5a13ddec0176e266c5a1654edc20369d10b02a11b3c202d811af7cd89d577062f120f5c56a000000000000000d1e41343ab9c4f3fdb24878d6ce397cff86be3acca7b880f1ac1700c9bb99e81e00000000010000006400000001000000010000000027000000010000000000000047656e73796520436861696e204445564e4554206d696e656420626c6f636bffffffff0100000000743ba40b0000001400000077c44acd32a150f3a7957c8f008d93aa29dc47f50000000000000000",
+    "fixture_path": "tests/fixtures/mainnet-block-1.bin",
+    "header_encoded_hex": "010000000100000000000000000000087bfa6db2de961cecb63e0c3059ba47b2ac517bac6fb156f94b1f8d5a13ddec0176e266c5a1654edc20369d10b02a11b3c202d811af7cd89d577062f120f5c56a000000000000000d1e41343ab9c4f3fdb24878d6ce397cff86be3acca7b880f1ac1700c9bb99e81e00000000",
+    "height": 1,
+    "length_bytes": 232,
+    "previous_block_hash": "000000087bfa6db2de961cecb63e0c3059ba47b2ac517bac6fb156f94b1f8d5a",
+    "transaction_count": 1,
+    "validation_source": "tests/mainnet_block1.rs::real_mainnet_block_1_fixture_validates_from_permanent_genesis"
+  },
+  "merkle_vectors": [
+    {
+      "case": "empty_transaction_list",
+      "merkle_root": "5df6e0e2761359d30a8275058e299fcc0381534545f55cf43e41983f5d4c9456",
+      "txids": []
+    },
+    {
+      "case": "single_transaction_is_txid",
+      "merkle_root": "191e8d1690cf62be5638069ebdb4d2a7dc0090f2ba67d396a2e0f44051beb162",
+      "txids": [
+        "191e8d1690cf62be5638069ebdb4d2a7dc0090f2ba67d396a2e0f44051beb162"
+      ]
+    },
+    {
+      "case": "two_transactions_order_commits",
+      "merkle_root": "e9202656728c34fb10008df412fd0680088f86b9d8cd77982a215c82bc94bb7e",
+      "reversed_merkle_root": "5775a577c43f0af15655978df87932a7ea319ef843eeec1d766923cb267c5939",
+      "roots_equal": false,
+      "txids": [
+        "191e8d1690cf62be5638069ebdb4d2a7dc0090f2ba67d396a2e0f44051beb162",
+        "2755cacd0ee74b8561d479b243f2182ee26589c31013a1d6e5bf7e26dc426a5a"
+      ]
+    },
+    {
+      "case": "odd_level_duplicates_last_hash",
+      "merkle_root": "ffbe53eb66a4aef49b1e072b598c5d3d28a70ba19d45ba5d552e56d5e74b6d08",
+      "rule": "duplicate final hash when level has odd length",
+      "txids": [
+        "191e8d1690cf62be5638069ebdb4d2a7dc0090f2ba67d396a2e0f44051beb162",
+        "2755cacd0ee74b8561d479b243f2182ee26589c31013a1d6e5bf7e26dc426a5a",
+        "e482aa80a98a5fec37614c8244a6ab1f962d65ddca85312cb7de9bc10888cf74"
+      ]
+    }
+  ],
+  "negative_decode_vectors": [
+    {
+      "base_vector": "genesis_block_object",
+      "case": "block_with_trailing_byte",
+      "expected_error": "TrailingBytes",
+      "mutation": "append 00"
+    },
+    {
+      "base_vector": "genesis_block_object",
+      "case": "block_truncated_last_byte",
+      "expected_error": "Truncated",
+      "mutation": "remove final byte"
+    }
+  ],
+  "network": "mainnet",
+  "network_id": "gensye-mainnet-v1",
+  "permanent_mainnet_genesis_hash": "000000087bfa6db2de961cecb63e0c3059ba47b2ac517bac6fb156f94b1f8d5a",
+  "status": "evidence-only consensus vector, not a release artifact",
+  "title": "Block, merkle, and mainnet block fixture vectors"
+}

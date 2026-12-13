@@ -1,0 +1,233 @@
+{
+  "activation_state": {
+    "MAINNET_LINEAR_DECAY_ACTIVATION_HEIGHT": null
+  },
+  "format_version": 1,
+  "network": "mainnet",
+  "network_id": "gensye-mainnet-v1",
+  "permanent_mainnet_genesis_hash": "000000087bfa6db2de961cecb63e0c3059ba47b2ac517bac6fb156f94b1f8d5a",
+  "pow_comparison_rule": "A block satisfies PoW when interpreted hash integer is <= interpreted target integer.",
+  "pow_limit": "0000000d1e41343ab9c4f3fdb24878d6ce397cff86be3acca7b880f1ac1700c9",
+  "pow_vectors": [
+    {
+      "case": "genesis_hash_below_pow_limit",
+      "expected_valid": true,
+      "hash": "000000087bfa6db2de961cecb63e0c3059ba47b2ac517bac6fb156f94b1f8d5a",
+      "target": "0000000d1e41343ab9c4f3fdb24878d6ce397cff86be3acca7b880f1ac1700c9"
+    },
+    {
+      "case": "block1_hash_below_pow_limit",
+      "expected_valid": true,
+      "hash": "0000000c1dad9e6eda4f3d7e84a34d392a71daf04d86bbd907262821e8eb119f",
+      "target": "0000000d1e41343ab9c4f3fdb24878d6ce397cff86be3acca7b880f1ac1700c9"
+    },
+    {
+      "case": "target_zero_accepts_only_zero_hash",
+      "expected_valid": true,
+      "hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "target": "0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "case": "target_zero_rejects_one_hash",
+      "expected_valid": false,
+      "hash": "0000000000000000000000000000000000000000000000000000000000000001",
+      "target": "0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "case": "hash_equal_target_is_valid",
+      "expected_valid": true,
+      "hash": "0000000000000000000000000000000000000000000000000000000000000064",
+      "target": "0000000000000000000000000000000000000000000000000000000000000064"
+    },
+    {
+      "case": "hash_one_above_target_is_invalid",
+      "expected_valid": false,
+      "hash": "0000000000000000000000000000000000000000000000000000000000000065",
+      "target": "0000000000000000000000000000000000000000000000000000000000000064"
+    }
+  ],
+  "retarget_vectors": [
+    {
+      "block_count": 4,
+      "case": "boundary_minus_one_uses_pow_limit",
+      "expected_next_target": "00000000000000000000000000000000000000000000000000000000000003e8"
+    },
+    {
+      "case": "boundary_exact_spacing_keeps_target",
+      "expected_next_target": "0000000000000000000000000000000000000000000000000000000000000064",
+      "previous_target": "0000000000000000000000000000000000000000000000000000000000000064",
+      "timestamps": [
+        0,
+        600,
+        1200,
+        1800,
+        2400
+      ]
+    },
+    {
+      "case": "boundary_plus_one_exact_spacing_keeps_target",
+      "expected_next_target": "0000000000000000000000000000000000000000000000000000000000000064",
+      "previous_target": "0000000000000000000000000000000000000000000000000000000000000064",
+      "timestamps": [
+        0,
+        600,
+        1200,
+        1800,
+        2400,
+        3000
+      ]
+    },
+    {
+      "case": "slow_clamps_to_pow_limit",
+      "expected_next_target": "00000000000000000000000000000000000000000000000000000000000003e8",
+      "previous_target": "0000000000000000000000000000000000000000000000000000000000000384",
+      "timestamps": [
+        0,
+        2400,
+        4800,
+        7200,
+        9600
+      ]
+    },
+    {
+      "case": "fast_quarters_target",
+      "expected_next_target": "0000000000000000000000000000000000000000000000000000000000000019",
+      "previous_target": "0000000000000000000000000000000000000000000000000000000000000064",
+      "timestamps": [
+        0,
+        150,
+        300,
+        450,
+        600
+      ]
+    },
+    {
+      "case": "minimum_target_floor",
+      "expected_next_target": "0000000000000000000000000000000000000000000000000000000000000001",
+      "previous_target": "0000000000000000000000000000000000000000000000000000000000000001",
+      "timestamps": [
+        0,
+        150,
+        300,
+        450,
+        600
+      ]
+    },
+    {
+      "case": "zero_previous_target_floors_to_one",
+      "expected_next_target": "0000000000000000000000000000000000000000000000000000000000000001",
+      "previous_target": "0000000000000000000000000000000000000000000000000000000000000000",
+      "timestamps": [
+        0,
+        600,
+        1200,
+        1800,
+        2400
+      ]
+    },
+    {
+      "case": "rounding_vector",
+      "expected_next_target": "0000000000000000000000000000000000000000000000000000000000000007",
+      "previous_target": "000000000000000000000000000000000000000000000000000000000000000a",
+      "timestamps": [
+        0,
+        450,
+        900,
+        1350,
+        1800
+      ]
+    },
+    {
+      "case": "very_large_timestamps_clamp_to_pow_limit",
+      "expected_next_target": "00000000000000000000000000000000000000000000000000000000000003e8",
+      "previous_target": "0000000000000000000000000000000000000000000000000000000000000384",
+      "timestamps": [
+        0,
+        18446744073709551612,
+        18446744073709551613,
+        18446744073709551614,
+        18446744073709551615
+      ]
+    }
+  ],
+  "small_retarget_params": {
+    "difficulty_adjustment_window": 4,
+    "max_difficulty_adjustment_factor": 4,
+    "median_time_past_blocks": 1,
+    "pow_limit": "00000000000000000000000000000000000000000000000000000000000003e8",
+    "target_block_interval_secs": 600
+  },
+  "status": "evidence-only consensus vector, not a release artifact",
+  "target_representation": "full 32-byte big-endian target in header; no compact bits encoding",
+  "timestamp_vectors": [
+    {
+      "candidate_timestamp": 1000,
+      "case": "timestamp_equal_parent_above_mtp_valid",
+      "expected_result": "Ok",
+      "history_timestamps": [
+        990,
+        991,
+        992,
+        993,
+        994,
+        995,
+        996,
+        997,
+        998,
+        999,
+        1000
+      ]
+    },
+    {
+      "candidate_timestamp": 995,
+      "case": "timestamp_equal_mtp_invalid",
+      "expected_error": "TimestampBeforeParent",
+      "history_timestamps": [
+        990,
+        991,
+        992,
+        993,
+        994,
+        995,
+        996,
+        997,
+        998,
+        999,
+        1000
+      ]
+    },
+    {
+      "candidate_timestamp": 999,
+      "case": "timestamp_before_parent_invalid",
+      "expected_error": "TimestampBeforeParent",
+      "history_timestamps": [
+        990,
+        991,
+        992,
+        993,
+        994,
+        995,
+        996,
+        997,
+        998,
+        999,
+        1000
+      ]
+    },
+    {
+      "candidate_timestamp": 8200,
+      "case": "future_boundary_valid",
+      "expected_result": "Ok",
+      "max_future_time_drift_secs": 7200,
+      "now": 1000
+    },
+    {
+      "candidate_timestamp": 8201,
+      "case": "future_over_boundary_invalid",
+      "expected_error": "TimestampTooFarAhead",
+      "max_future_time_drift_secs": 7200,
+      "now": 1000
+    }
+  ],
+  "title": "PoW and difficulty vectors"
+}

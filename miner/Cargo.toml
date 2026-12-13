@@ -1,0 +1,16 @@
+[package]
+name = "gensye-solo-miner"
+version = "0.6.7"
+edition = "2024"
+rust-version = "1.94"
+description = "Gensye Network Mainnet CPU and optional OpenCL solo miner"
+license = "MIT"
+authors = ["L.P.A."]
+
+[dependencies]
+bs58 = "0.5.1"
+sha2 = "0.11.0"
+ctrlc = "3.4.5"
+
+[profile.release]
+overflow-checks = true

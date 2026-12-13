@@ -1,0 +1,116 @@
+{
+  "activation_state": {
+    "MAINNET_LINEAR_DECAY_ACTIVATION_HEIGHT": null
+  },
+  "active_schedule": {
+    "fixed_reward_blocks": 1760000,
+    "initial_subsidy_base_units": 50000000000,
+    "linear_decay_activation_height": null,
+    "type": "FixedThenLinearDecay",
+    "vectors": [
+      {
+        "expected_subsidy_base_units": 0,
+        "height": 0
+      },
+      {
+        "expected_subsidy_base_units": 50000000000,
+        "height": 1
+      },
+      {
+        "expected_subsidy_base_units": 50000000000,
+        "height": 100
+      },
+      {
+        "expected_subsidy_base_units": 50000000000,
+        "height": 1760000
+      },
+      {
+        "expected_subsidy_base_units": 0,
+        "height": 1760001
+      },
+      {
+        "expected_subsidy_base_units": 0,
+        "height": 2000000
+      }
+    ]
+  },
+  "amount_unit": {
+    "base_units_per_gen": 100000000,
+    "decimal_places": 8
+  },
+  "fail_closed_linear_decay_boundaries": [
+    {
+      "activation_height": 0,
+      "expected_subsidy_base_units": 0,
+      "height": 1
+    },
+    {
+      "activation_height": 1760001,
+      "expected_subsidy_base_units": 0,
+      "height": 1760001
+    }
+  ],
+  "format_version": 1,
+  "inactive_linear_decay_reference_vectors": {
+    "activation_height": 10,
+    "note": "Reference only; MAINNET activation remains None.",
+    "remaining_slots": 3519982,
+    "vectors": [
+      {
+        "expected_subsidy_base_units": 50000000000,
+        "height": 0
+      },
+      {
+        "expected_subsidy_base_units": 50000000000,
+        "height": 1
+      },
+      {
+        "expected_subsidy_base_units": 50000000000,
+        "height": 9
+      },
+      {
+        "expected_subsidy_base_units": 50000000000,
+        "height": 10
+      },
+      {
+        "expected_subsidy_base_units": 49999985795,
+        "height": 11
+      },
+      {
+        "expected_subsidy_base_units": 49999971591,
+        "height": 12
+      },
+      {
+        "expected_subsidy_base_units": 25000007102,
+        "height": 1760000
+      },
+      {
+        "expected_subsidy_base_units": 24999992898,
+        "height": 1760001
+      },
+      {
+        "expected_subsidy_base_units": 0,
+        "height": 3520000
+      },
+      {
+        "expected_subsidy_base_units": 0,
+        "height": 3520001
+      },
+      {
+        "expected_subsidy_base_units": 0,
+        "height": 3520002
+      }
+    ]
+  },
+  "network": "mainnet",
+  "network_id": "gensye-mainnet-v1",
+  "permanent_mainnet_genesis_hash": "000000087bfa6db2de961cecb63e0c3059ba47b2ac517bac6fb156f94b1f8d5a",
+  "status": "Historical superseded monetary reference; not the active MAINNET schedule.",
+  "supply": {
+    "genesis_allocation_base_units": 12000000000000000,
+    "max_supply_base_units": 100000000000000000,
+    "max_supply_gen": "1000000000.00000000",
+    "mineable_supply_base_units": 88000000000000000
+  },
+  "title": "Amount and emission schedule vectors"
+}

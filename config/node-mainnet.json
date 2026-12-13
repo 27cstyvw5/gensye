@@ -1,0 +1,36 @@
+{
+  "network": "mainnet",
+  "datadir": "data",
+  "p2p_bind": "0.0.0.0:8336",
+  "rpc_bind": "127.0.0.1:8337",
+  "mining_enabled": false,
+  "peers": [],
+  "discovery": {
+    "enabled": true,
+    "require_sync_for_mining": true,
+    "peer_exchange": {"enabled": true, "interval_secs": 120},
+    "dns": {"enabled": true, "seeds": [], "cache_ttl_secs": 300},
+    "dht": {
+      "enabled": true,
+      "mode": "auto",
+      "bucket_size": 20,
+      "alpha": 3,
+      "record_ttl_secs": 86400,
+      "refresh_interval_secs": 21600
+    },
+    "bootstrap": {"endpoints": [], "files": []},
+    "directories": {"providers": [], "max_bytes": 1048576, "max_peers": 2048},
+    "peerbook": {"capacity": 10000, "use_saved": true},
+    "connection": {
+      "target": 8,
+      "diversity": true,
+      "connect_timeout_secs": 8,
+      "max_retry_interval_secs": 1800
+    },
+    "refresh": {"interval_secs": 300},
+    "public_endpoint": null,
+    "public_node": false,
+    "outbound_only": false,
+    "identity": {"algorithm": "secp256k1"}
+  }
+}

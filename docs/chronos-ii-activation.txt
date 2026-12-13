@@ -1,0 +1,105 @@
+Author: L.P.A.
+
+CHRONOS II / 0.4.1 — EXACT PROSPECTIVE CONSENSUS SPECIFICATION
+
+Status: historical activation specification. Validated-history recovery is active from height 171 in the current MAINNET profile. The original pre-activation coordination guidance below is historical.
+
+Frozen parent: height 170
+Hash: 0000000585cd665a35e7fb0469f88c0a46156a1bb127e30bf068d850d37f22ca
+Work: 55986369399
+Genesis: 000000087bfa6db2de961cecb63e0c3059ba47b2ac517bac6fb156f94b1f8d5a
+Historical baseline: 0.4.0-unified.1
+
+H = 171, spacing S = 600 seconds, half-life = 21600 seconds, MTP window N = 11.
+SHA-256d, full target encoding, PoW limit, timestamp validity, future-time bound,
+subsidy, ownership suites, founder rules and greatest-work selection are unchanged.
+This specification must be reconsidered if production mines 171 before deployment;
+do not install over a different tip or retarget by an operator's local clock.
+
+Historical target rules and stored bytes are identical through 170, including
+original ASERT through 136 and the fixed-offset CHRONOS era through 137–170.
+Block H must satisfy EXACTLY the target required by those old rules on its own
+branch. On the preserved branch that is the existing PoW limit. There is no
+one-time discretionary increase or decrease of the transition target.
+
+After H is validated, let F be H's stored timestamp and A its validated target.
+For child h > H, let p = h-1. From this candidate branch's last 11 headers,
+ending at p, construct difficulty-only signed coordinates:
+
+  v(i) = (i-H)*S                  if i < H
+         stored_timestamp(i)-F   if i >= H
+  M = sorted(v)[5]
+  drift = M + 5*S - (p-H)*S
+  target(h) = existing_integer_ASERT(A, unchanged_PoW_limit, drift, 21600)
+
+The integer ASERT Q16 exponent, signed truncation, cubic approximation, rounding,
+full-width multiplication, minimum target and PoW-limit clamping are unchanged.
+Coordinates use checked signed i128 arithmetic; no saturating timestamp rewrite.
+The anchor is equivalently (height H, MTP F-3000, target A), with the relative
+form avoiding unsigned underflow near Unix zero. Only one source-fixed H exists.
+
+At parent H, M=-3000 and drift=0, so child H+1 also requires A. If accepted
+timestamps advance by 600 seconds, M=-3000+(p-H)*600 through the entire mixed
+window and drift remains exactly zero. Shifting every post-H timestamp and F
+by ANY common representable delay cancels algebraically. No compilation,
+installation, process restart, operator clock reading or expected resume epoch
+enters target derivation. Honest first-block timing therefore tolerates arbitrary
+pre-H downtime. Initial rapid mining becomes visible at child H+7 (178), the
+ordinary five-block median latency plus previous-parent feedback.
+
+Once H exists, later inactivity DOES NOT reset F or A. The first block after
+a pause still uses the frozen parent-derived target. Extreme hash departure
+can therefore stall progress, as in ordinary parent-feedback ASERT. There is
+no recurring automatic difficulty reset and no candidate-time easing rule.
+
+F is a PoW-authenticated consensus-admissible timestamp, not an external trusted
+time oracle. A winning boundary miner can choose a stale or up-to-future-bound
+timestamp under the unchanged rules. Template clock errors, majority timestamp
+control, network delay, reorgs and industrial hash shocks remain real risks.
+This correction removes an anticipated-epoch dependency; it does not certify
+universal timestamp or liveness immunity. Simulations assume their stated clocks.
+
+Each fork derives its OWN H/F/A from validated ancestry. Header-only deferred
+validation caches this branch's reference, validates the same required target,
+and promotes only after full contextual, ownership and monetary replay. Invalid
+headers, unauthenticated cache contents or peer work claims never become anchors.
+Reorgs below H discard the abandoned branch reference. Greatest cumulative work
+remains authoritative, including a lower-height branch with more work.
+
+CONTEXT SEPARATION
+
+The peer compatibility profile binds H, algorithm domain version, spacing,
+half-life, window and limit from startup. Incompatible 0.4 peers fail handshake
+closed; a coordinated network upgrade is required before mining H.
+
+State-snapshot context at height r < H is calculated with the CHRONOS-II
+extension ABSENT, byte-identical to 0.4's historical encoding. Snapshot r >= H
+binds the prospective profile. A child commits its PARENT state's era: child
+171 retains the old context for state 170; child 172 first uses the new context
+for state 171. All 34 existing 137–170 commitments remain byte-identical.
+Portable child-authenticated proof verification selects context from the trusted
+child/parent heights. A locally asserted UTXO cache uses the complete compiled
+schedule and remains explicitly distinct from a confirmed child commitment.
+
+Locally authenticated checkpoints use their snapshot-height context. Compatible
+pre-H 0.4 checkpoints can be accepted with their existing valid authentication;
+incompatible or unauthenticated checkpoints fall back to complete replay.
+No authentication or lineage equality check is removed or bypassed. Canonical
+database network/genesis identity and all historical records are retained.
+
+DERIVED CACHE RECOVERY
+
+The node opens derived caches only after canonical chain validation. A rejected
+lineage is preserved as *.rejected-PID-TIME and a fresh index is reconstructed
+from validated state. I/O/database-open errors fail closed without moving a
+possibly live file. The dedicated paths must be regular files. Restart compares
+the complete derived live/spent/seen content to canonical state; reorgs rebuild
+or apply canonical deltas after durable installation. Derived data never
+authorizes balances, spends, fork selection or commitment acceptance.
+
+The offline --recover-derived-indexes action opens ONLY the public original
+ledger read-only and excludes writers, creates a disposable public ledger copy,
+fully validates that copy, reconstructs the derived files, and reopens them under
+strict lineage checks. It does not open wallet/founder/checkpoint signing keys,
+start network listeners or mine. Its disposable verifier may change its COPY's
+redb free-page layout; the original canonical database remains byte-preserved.

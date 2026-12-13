@@ -1,0 +1,65 @@
+{
+  "activation_state": {
+    "MAINNET_LINEAR_DECAY_ACTIVATION_HEIGHT": null
+  },
+  "cumulative_work_vectors": [
+    {
+      "case": "genesis_plus_block1_at_pow_limit",
+      "expected_cumulative_work_decimal": "654811338",
+      "targets": [
+        "0000000d1e41343ab9c4f3fdb24878d6ce397cff86be3acca7b880f1ac1700c9",
+        "0000000d1e41343ab9c4f3fdb24878d6ce397cff86be3acca7b880f1ac1700c9"
+      ]
+    },
+    {
+      "branch_a": {
+        "cumulative_work_decimal": "3",
+        "height": 3,
+        "per_block_target": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+      },
+      "branch_b": {
+        "cumulative_work_decimal": "57896044618658097711785492504343953926634992332820282019728792003956564819968",
+        "height": 1,
+        "per_block_target": "0000000000000000000000000000000000000000000000000000000000000001"
+      },
+      "case": "high_height_low_work_loses_to_lower_height_high_work",
+      "expected_winner": "branch_b"
+    }
+  ],
+  "fork_choice_rule": "Select the valid branch with greater cumulative chainwork, not merely greater height.",
+  "format_version": 1,
+  "network": "mainnet",
+  "network_id": "gensye-mainnet-v1",
+  "permanent_mainnet_genesis_hash": "000000087bfa6db2de961cecb63e0c3059ba47b2ac517bac6fb156f94b1f8d5a",
+  "status": "evidence-only consensus vector, not a release artifact",
+  "target_work_formula": "max(floor(2^256 / (target + 1)), 1)",
+  "target_work_vectors": [
+    {
+      "expected_work_decimal": "115792089237316195423570985008687907853269984665640564039457584007913129639936",
+      "expected_work_hex": "10000000000000000000000000000000000000000000000000000000000000000",
+      "target": "0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "expected_work_decimal": "57896044618658097711785492504343953926634992332820282019728792003956564819968",
+      "expected_work_hex": "8000000000000000000000000000000000000000000000000000000000000000",
+      "target": "0000000000000000000000000000000000000000000000000000000000000001"
+    },
+    {
+      "expected_work_decimal": "1146456329082338568550207772363246612408613709560797663757005782256565639999",
+      "expected_work_hex": "288df0cac5b3f5dc83cd4e930288df0cac5b3f5dc83cd4e930288df0cac5b3f",
+      "target": "0000000000000000000000000000000000000000000000000000000000000064"
+    },
+    {
+      "expected_work_decimal": "327405669",
+      "expected_work_hex": "1383d065",
+      "target": "0000000d1e41343ab9c4f3fdb24878d6ce397cff86be3acca7b880f1ac1700c9"
+    },
+    {
+      "expected_work_decimal": "1",
+      "expected_work_hex": "1",
+      "target": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+    }
+  ],
+  "title": "Chainwork and fork-choice vectors",
+  "validation_source": "tests/core_chain.rs::fork_choice_vectors_use_work_not_height"
+}

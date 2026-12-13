@@ -1,0 +1,23 @@
+{
+  "schema": "gensye-phase12-independent-crypto-vectors-v1",
+  "source": "Independent Python integer secp256k1/ECDSA; hashlib/HMAC only; no Rust binaries or libraries.",
+  "rfc6979_reference": "https://www.rfc-editor.org/rfc/rfc6979#section-3.2",
+  "test_only_secret_scalar": "0000000000000000000000000000000000000000000000000000000000000001",
+  "compressed_public_key": "0279be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798",
+  "public_key_hash160": "751e76e8199196d454941c45d1b3a323f1433bd6",
+  "devnet_address": "GUXByHDZLvU4DnVH9imSFckt3HEQ5cFgE5",
+  "mainnet_address": "GsrnxPWr46vw3DdNB96kjk2ffnVLjqHJLc",
+  "literal_message_hex": "47454e5359452d504841534531322d43525950544f2d434f4d5041544942494c4954592d5631",
+  "invalid_prefix_public_key": "0579be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798",
+  "out_of_field_public_key": "02fffffffffffffffffffffffffffffffffffffffffffffffffffffffefffffc2f",
+  "infinity_public_key": "00",
+  "truncated_public_key": "0279be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f817",
+  "uncompressed_public_key": "0479be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798483ada7726a3c4655da4fbfc0e1108a8fd17b448a68554199c47d08ffb10d4b8",
+  "hybrid_public_key": "0679be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798483ada7726a3c4655da4fbfc0e1108a8fd17b448a68554199c47d08ffb10d4b8",
+  "compatibility_disclosure": "ECDSA0.17 RFC6979 reduces digest via bits2octets. Historical ECDSA0.16/oracle fixture signing used raw32 prehash. Digests >= order may produce different deterministic signatures; both remain valid compact64 low-S signatures under unchanged verification rules. Scalar one is a public test key, never a custody key.",
+  "vectors": [
+    {"case": "zero", "digest": "0000000000000000000000000000000000000000000000000000000000000000", "canonical_low_s_signature": "a0b37f8fba683cc68f6574cd43b39f0343a50008bf6ccea9d13231d9e7e2e1e411edc8d307254296264aebfc3dc76cd8b668373a072fd64665b50000e9fcce52", "historical_raw_prehash_signature": "a0b37f8fba683cc68f6574cd43b39f0343a50008bf6ccea9d13231d9e7e2e1e411edc8d307254296264aebfc3dc76cd8b668373a072fd64665b50000e9fcce52", "high_s_signature": "a0b37f8fba683cc68f6574cd43b39f0343a50008bf6ccea9d13231d9e7e2e1e4ee12372cf8dabd69d9b51403c23893260446a5aca818c9f55a1d5e8be63972ef", "signing_output_changed_at_order_boundary": false},
+    {"case": "maximum", "digest": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff", "canonical_low_s_signature": "7cb38cc5712e9e11a767615f6080dbc111c9cdd613eb98999fd92a86bafd45407923ca1f4d03471d2866f776ef8a6d3cac099b427331aeb245aa9dafeddcf115", "historical_raw_prehash_signature": "3f8fe493cf305a7f02b2d2c060ba66a8f7bd13a7a64d5200c0655ad069bd85b51cf94236c3857e33a1023a5216cbc81b1dc3adcc1c71f4212df1997ffdfb140a", "high_s_signature": "7cb38cc5712e9e11a767615f6080dbc111c9cdd613eb98999fd92a86bafd454086dc35e0b2fcb8e2d7990889107592c20ea541a43c16f1897a27c0dce259502c", "signing_output_changed_at_order_boundary": true},
+    {"case": "sha256d_literal", "digest": "38e29597ee093bea16c6bca2ee344b6fa11ac22bc3859490db95629c4d1ee3e9", "canonical_low_s_signature": "3cd28480c866fc010e8c3e94883f1727f82226fcb6f3b5546f796a11e7c6af7c5b261d42396839e4f61c5fb33c2ab79d781380236024ac4be731f64d8a312ef8", "historical_raw_prehash_signature": "3cd28480c866fc010e8c3e94883f1727f82226fcb6f3b5546f796a11e7c6af7c5b261d42396839e4f61c5fb33c2ab79d781380236024ac4be731f64d8a312ef8", "high_s_signature": "3cd28480c866fc010e8c3e94883f1727f82226fcb6f3b5546f796a11e7c6af7ca4d9e2bdc697c61b09e3a04cc3d54861429b5cc34f23f3efd8a0683f46051249", "signing_output_changed_at_order_boundary": false}
+  ]
+}

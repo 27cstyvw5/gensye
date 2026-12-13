@@ -1,0 +1,122 @@
+{
+  "activation_state": {
+    "MAINNET_LINEAR_DECAY_ACTIVATION_HEIGHT": null
+  },
+  "additional_validation_vectors": [
+    {
+      "case": "spent_output",
+      "evidence": "tests/milestone3.rs double-spend/reorg coverage",
+      "expected_error": "MissingUtxo or double-spend rejection after first spend is applied"
+    },
+    {
+      "case": "coinbase_overclaim_by_one_base_unit",
+      "evidence": "tests/core_chain.rs::linear_decay_rejects_one_base_unit_overclaim",
+      "expected_error": "CoinbaseOverclaim"
+    },
+    {
+      "case": "coinbase_underclaim",
+      "evidence": "tests/core_chain.rs::linear_decay_accepts_underclaim_without_changing_later_subsidy",
+      "expected_result": "Ok"
+    },
+    {
+      "case": "wrong_difficulty_target",
+      "evidence": "tests/core_chain.rs wrong difficulty target coverage",
+      "expected_error": "InvalidTarget"
+    },
+    {
+      "case": "malformed_activation_parameters",
+      "evidence": "src/consensus.rs::linear_decay_boundary_inputs_fail_closed",
+      "expected_result": "fail_closed_zero_subsidy"
+    }
+  ],
+  "block_structure": [
+    {
+      "case": "missing_coinbase",
+      "expected_error": "MissingCoinbase",
+      "mutation": "first transaction is not coinbase"
+    },
+    {
+      "case": "multiple_coinbase",
+      "expected_error": "MultipleCoinbase",
+      "mutation": "coinbase appears after index 0"
+    },
+    {
+      "case": "tampered_merkle_root",
+      "expected_error": "InvalidMerkleRoot",
+      "mutation": "header merkle root changed after transactions fixed"
+    },
+    {
+      "case": "previous_hash_mismatch",
+      "expected_error": "PreviousHashMismatch",
+      "mutation": "header previous_block_hash is not active tip hash"
+    },
+    {
+      "case": "wrong_height",
+      "expected_error": "InvalidHeight",
+      "mutation": "header height is not previous height + 1"
+    }
+  ],
+  "format_version": 1,
+  "genesis_identity": {
+    "expected_error_if_mismatch": "GenesisMismatch",
+    "expected_hash": "000000087bfa6db2de961cecb63e0c3059ba47b2ac517bac6fb156f94b1f8d5a"
+  },
+  "network": "mainnet",
+  "network_id": "gensye-mainnet-v1",
+  "permanent_mainnet_genesis_hash": "000000087bfa6db2de961cecb63e0c3059ba47b2ac517bac6fb156f94b1f8d5a",
+  "references": [
+    "tests/core_chain.rs",
+    "tests/milestone2.rs",
+    "tests/milestone3.rs"
+  ],
+  "reorg_vectors": [
+    {
+      "case": "displaced_branch_utxo_disappears",
+      "evidence": "tests/milestone3.rs reorg tests",
+      "expected_result": "displaced_branch_utxo_absent",
+      "state_transition": "active branch replaced by higher-work branch; outputs created only on displaced branch are no longer spendable"
+    },
+    {
+      "case": "previously_spent_output_restores",
+      "evidence": "tests/milestone3.rs reorg tests",
+      "expected_result": "output restored if unspent on final active branch",
+      "state_transition": "transaction spending an output is displaced during reorg"
+    },
+    {
+      "case": "issued_subsidy_recalculates_to_final_active_branch",
+      "evidence": "tests/core_chain.rs::coinbase_maturity_and_fee_accounting_are_recomputed_after_reorg",
+      "expected_result": "subsidy and fees are recomputed from final active branch only",
+      "state_transition": "reorg across reward/fee accounting boundary"
+    },
+    {
+      "case": "equal_work_branch_does_not_replace_active",
+      "evidence": "tests/core_chain.rs::equal_work_candidate_does_not_replace_active_chain",
+      "expected_result": "active chain remains unchanged",
+      "state_transition": "candidate branch has equal cumulative work"
+    }
+  ],
+  "status": "evidence-only consensus vector, not a release artifact",
+  "title": "Consensus validation negative vectors",
+  "transactions": [
+    {
+      "case": "overspend",
+      "expected_error": "InputValueTooLow"
+    },
+    {
+      "case": "duplicate_input_in_transaction",
+      "expected_error": "DuplicateInput"
+    },
+    {
+      "case": "missing_utxo",
+      "expected_error": "MissingUtxo"
+    },
+    {
+      "case": "immature_coinbase_spend",
+      "expected_error": "CoinbaseImmature"
+    },
+    {
+      "case": "invalid_signature",
+      "expected_error": "InvalidSignature"
+    }
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "activation_state": {
+    "MAINNET_LINEAR_DECAY_ACTIVATION_HEIGHT": null
+  },
+  "addresses": {
+    "devnet_prefix_hex": "26",
+    "encoding": "base58([1 byte version][20 byte public key hash][4 byte double_sha256 checksum])",
+    "mainnet_prefix_hex": "27",
+    "vectors": [
+      {
+        "address": "GkpU85CT1yVECnGdQSdQtJnQzBBeZL7eiC",
+        "checksum_hex": "2ebc70e9",
+        "name": "founder_mainnet",
+        "public_key_hash_hex": "27e507f2a58229d04675ea3e7c9d85e7f7740cf3",
+        "valid_checksum": true,
+        "version_hex": "27"
+      },
+      {
+        "address": "GsrnxPWr46vw3DdNB96kjk2ffnVLjqHJLc",
+        "compressed_public_key_hex": "0279be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798",
+        "name": "scalar_one_mainnet",
+        "public_key_hash_hex": "751e76e8199196d454941c45d1b3a323f1433bd6",
+        "valid_checksum": true,
+        "version_hex": "27"
+      },
+      {
+        "address": "GUXByHDZLvU4DnVH9imSFckt3HEQ5cFgE5",
+        "compressed_public_key_hex": "0279be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798",
+        "name": "scalar_one_devnet",
+        "public_key_hash_hex": "751e76e8199196d454941c45d1b3a323f1433bd6",
+        "valid_checksum": true,
+        "version_hex": "26"
+      },
+      {
+        "actual_version_hex": "27",
+        "address": "GsrnxPWr46vw3DdNB96kjk2ffnVLjqHJLc",
+        "expected_result": "wrong_network",
+        "expected_version_hex": "26",
+        "name": "mainnet_address_checked_as_devnet"
+      }
+    ]
+  },
+  "format_version": 1,
+  "hash160": {
+    "algorithm": "RIPEMD160(SHA256(compressed_sec1_public_key))",
+    "vectors": [
+      {
+        "compressed_public_key_hex": "0279be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798",
+        "name": "secp256k1_scalar_one_public_key",
+        "public_key_hash_hex": "751e76e8199196d454941c45d1b3a323f1433bd6"
+      }
+    ]
+  },
+  "hash256": {
+    "byte_order": "display and ordering use the stored 32-byte digest order; no reversed display order",
+    "double_sha256_vectors": [
+      {
+        "input_hex": "",
+        "name": "empty",
+        "output_hash": "5df6e0e2761359d30a8275058e299fcc0381534545f55cf43e41983f5d4c9456"
+      },
+      {
+        "input_ascii": "gensye",
+        "input_hex": "67656e737965",
+        "name": "ascii_gensye",
+        "output_hash": "bc4a759cf316d3916b6539eafe0205c2cd94722cf1426b2c475b83857eeb021c"
+      },
+      {
+        "input_hex": "00",
+        "name": "single_zero_byte",
+        "output_hash": "1406e05881e299367766d313e26c05564ec91bf721d31726bd6e46e60689539a"
+      }
+    ],
+    "lexicographic_order_examples": [
+      {
+        "left": "0000000000000000000000000000000000000000000000000000000000000000",
+        "left_less_than_right": true,
+        "right": "0000000000000000000000000000000000000000000000000000000000000001"
+      },
+      {
+        "left": "7f00000000000000000000000000000000000000000000000000000000000000",
+        "left_less_than_right": true,
+        "right": "8000000000000000000000000000000000000000000000000000000000000000"
+      }
+    ]
+  },
+  "network": "mainnet",
+  "network_id": "gensye-mainnet-v1",
+  "permanent_mainnet_genesis_hash": "000000087bfa6db2de961cecb63e0c3059ba47b2ac517bac6fb156f94b1f8d5a",
+  "status": "evidence-only consensus vector, not a release artifact",
+  "title": "Hash and address vectors"
+}

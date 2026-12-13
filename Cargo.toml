@@ -1,0 +1,111 @@
+[package]
+name = "gensye-chain"
+version = "0.6.7"
+edition = "2024"
+rust-version = "1.94"
+description = "Gensye Network Mainnet node and wallet tools"
+license = "MIT"
+authors = ["L.P.A."]
+default-run = "gensye-node"
+
+[lib]
+name = "gensye_chain"
+path = "src/lib.rs"
+
+[features]
+# R4.2 Stage 2B is deliberately absent from normal and MAINNET builds.  The
+# feature only makes the experimental code available; a separate DEVNET runtime
+# authorization is still required before a shadow database is opened.
+r42-shadow = []
+# Exposes test-only forwarding hooks for the isolated Kani proof package. It
+# has no runtime behavior and is never enabled by the node binaries.
+kani-harness = []
+# Optional separate TLS tunnel. It never changes JANUS P2P framing or consensus.
+aegis-transport = ["dep:rustls", "dep:tokio-rustls"]
+# Offline QUANTA codec and file tool. P2P and chain storage do not use it.
+quanta = ["dep:lz4_flex", "dep:tempfile", "dep:zstd"]
+# Offline historical storage and recovery. Canonical chain storage is unchanged.
+archive = ["quanta"]
+# Offline authenticated state witnesses. Neither networking nor storage uses it.
+witness = []
+# Local wallet batching and native transaction export.
+multiplex = ["dep:tempfile"]
+
+[[bin]]
+name = "gensye-node"
+path = "src/bin/gensye-node.rs"
+test = false
+bench = false
+
+[[bin]]
+name = "gensye-cli"
+path = "src/bin/gensye-cli.rs"
+test = false
+bench = false
+
+[[bin]]
+name = "gensye-seeder"
+path = "src/bin/gensye-seeder.rs"
+test = false
+bench = false
+
+[[bin]]
+name = "gensye-pq-tunnel"
+path = "src/bin/gensye-pq-tunnel.rs"
+required-features = ["aegis-transport"]
+test = false
+bench = false
+
+[[bin]]
+name = "gensye-quanta"
+path = "src/bin/gensye-quanta.rs"
+required-features = ["quanta"]
+test = false
+bench = false
+
+[dependencies]
+bs58 = "0.5.1"
+argon2 = "0.5.3"
+chacha20poly1305 = "0.10.1"
+fips204 = { version = "0.5.0", default-features = false, features = ["default-rng", "ml-dsa-65"] }
+fips205 = { version = "=0.5.0", default-features = false, features = ["default-rng", "slh-dsa-sha2-128s"] }
+fips203 = { version = "=0.5.0", default-features = false, features = ["default-rng", "ml-kem-768", "ml-kem-1024"] }
+hkdf = "0.13.0"
+rustls = { version = "0.23.35", default-features = false, features = ["std", "aws_lc_rs", "prefer-post-quantum"], optional = true }
+tokio-rustls = { version = "0.26.4", default-features = false, features = ["aws_lc_rs"], optional = true }
+getrandom = "0.4.3"
+ripemd = "0.2.0"
+k256 = { version = "0.14.0", default-features = false, features = ["ecdsa", "pkcs8", "sha256", "std"] }
+lz4_flex = { version = "=0.14.2", default-features = false, features = ["std", "safe-encode", "safe-decode", "checked-decode"], optional = true }
+redb = "2.6.3"
+rpassword = "7.4.0"
+sha2 = "0.11.0"
+tempfile = { version = "=3.27.0", optional = true }
+tokio = { version = "1.53.3", features = ["io-util", "macros", "net", "rt-multi-thread", "signal", "sync", "time"] }
+zeroize = "1.9.0"
+zstd = { version = "=0.13.4", default-features = false, optional = true }
+
+[target.'cfg(target_os = "macos")'.dependencies]
+libc = "0.2"
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.61.2", features = ["Win32_Foundation", "Win32_Security_Authorization", "Win32_Security_Cryptography", "Win32_Storage_FileSystem", "Win32_System_ProcessStatus", "Win32_System_SystemInformation", "Win32_System_SystemServices", "Win32_System_Threading"] }
+
+[dev-dependencies]
+# Independently maintained FIPS-205 verifier, test-only interoperability check.
+slh-dsa = { version = "=0.2.0", default-features = false }
+# Test-only independent arithmetic and deterministic generative checks. These
+# dependencies are not linked into either node binary.
+num-bigint = "0.4.6"
+num-traits = "0.2.19"
+proptest = "1.9.0"
+# Test-only socket-option control for the native Windows reuse of a fixed
+# client source port (SO_LINGER=0 on a raw test client). Not linked into
+# either node binary.
+socket2 = "0.6"
+# A separately maintained FIPS-204 implementation used only to cross-check
+# public-key/signature decoding and verification in Phase 14 regressions.
+ml-dsa = "0.1.1"
+
+[profile.release]
+overflow-checks = true

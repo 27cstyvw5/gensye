@@ -1,0 +1,62 @@
+{
+  "activation_state": {
+    "MAINNET_LINEAR_DECAY_ACTIVATION_HEIGHT": null
+  },
+  "block_object": {
+    "block_hash": "000000087bfa6db2de961cecb63e0c3059ba47b2ac517bac6fb156f94b1f8d5a",
+    "encoded_hex": "0100000000000000000000000000000000000000000000000000000000000000000000000000000000000000e75ad055a27b60a8eac993c1e72edcca8dea2e99650af7a8f95aab1c4493861fc8f2c56a000000000000000d1e41343ab9c4f3fdb24878d6ce397cff86be3acca7b880f1ac1700c9e6c64a1800000000010000007100000001000000010000000034000000000000000000000047656e73796520436861696e20e280942047656e6573697320e28094203036204f63746f6265722032303236ffffffff0100000000004eb9efa12a001400000027e507f2a58229d04675ea3e7c9d85e7f7740cf30000000000000000",
+    "encoding": "encode_block(header || u32 transaction_count || repeated u32 transaction_length + transaction_bytes)",
+    "length_bytes": 245
+  },
+  "coinbase_transaction": {
+    "encoded_hex": "01000000010000000034000000000000000000000047656e73796520436861696e20e280942047656e6573697320e28094203036204f63746f6265722032303236ffffffff0100000000004eb9efa12a001400000027e507f2a58229d04675ea3e7c9d85e7f7740cf30000000000000000",
+    "inputs": [
+      {
+        "previous_output": null,
+        "sequence": 4294967295,
+        "unlocking_data_hex": "000000000000000047656e73796520436861696e20e280942047656e6573697320e28094203036204f63746f6265722032303236"
+      }
+    ],
+    "is_coinbase": true,
+    "lock_time": 0,
+    "outputs": [
+      {
+        "recipient_hex": "27e507f2a58229d04675ea3e7c9d85e7f7740cf3",
+        "value_base_units": 12000000000000000
+      }
+    ],
+    "txid": "e75ad055a27b60a8eac993c1e72edcca8dea2e99650af7a8f95aab1c4493861f",
+    "version": 1
+  },
+  "format_version": 1,
+  "header": {
+    "encoded_hex": "0100000000000000000000000000000000000000000000000000000000000000000000000000000000000000e75ad055a27b60a8eac993c1e72edcca8dea2e99650af7a8f95aab1c4493861fc8f2c56a000000000000000d1e41343ab9c4f3fdb24878d6ce397cff86be3acca7b880f1ac1700c9e6c64a1800000000",
+    "hash": "000000087bfa6db2de961cecb63e0c3059ba47b2ac517bac6fb156f94b1f8d5a",
+    "header_length_bytes": 124,
+    "height": 0,
+    "merkle_root": "e75ad055a27b60a8eac993c1e72edcca8dea2e99650af7a8f95aab1c4493861f",
+    "nonce": 407553766,
+    "previous_block_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+    "target": "0000000d1e41343ab9c4f3fdb24878d6ce397cff86be3acca7b880f1ac1700c9",
+    "timestamp": 1791357640,
+    "version": 1
+  },
+  "network": "mainnet",
+  "network_id": "gensye-mainnet-v1",
+  "params": {
+    "founder_address": "GkpU85CT1yVECnGdQSdQtJnQzBBeZL7eiC",
+    "founder_public_key_hash_hex": "27e507f2a58229d04675ea3e7c9d85e7f7740cf3",
+    "genesis_allocation_base_units": 12000000000000000,
+    "genesis_allocation_gen": "120000000.00000000",
+    "genesis_message_utf8": "Gensye Chain — Genesis — 06 October 2026",
+    "genesis_nonce": 407553766,
+    "genesis_timestamp": 1791357640,
+    "magic_hex": "474d414e",
+    "network_id": "gensye-mainnet-v1",
+    "network_name": "mainnet",
+    "pow_limit": "0000000d1e41343ab9c4f3fdb24878d6ce397cff86be3acca7b880f1ac1700c9"
+  },
+  "permanent_mainnet_genesis_hash": "000000087bfa6db2de961cecb63e0c3059ba47b2ac517bac6fb156f94b1f8d5a",
+  "status": "evidence-only consensus vector, not a release artifact",
+  "title": "Permanent MAINNET genesis vectors"
+}
