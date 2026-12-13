@@ -2,7 +2,7 @@
   "format_version": 1,
   "status": "Active MAINNET parameter reference vector",
   "network": "mainnet",
-  "network_id": "gensye-mainnet-v1",
+  "network_id": "gensye-mainnet-janus-ii-v1",
   "genesis_hash": "000000087bfa6db2de961cecb63e0c3059ba47b2ac517bac6fb156f94b1f8d5a",
   "linear_decay_activation_height": 20,
   "asert_activation_height": 20,

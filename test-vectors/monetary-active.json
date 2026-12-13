@@ -199,7 +199,7 @@
   },
   "format_version": 1,
   "network": "mainnet",
-  "network_id": "gensye-mainnet-v1",
+  "network_id": "gensye-mainnet-janus-ii-v1",
   "status": "Active MAINNET monetary reference vectors",
   "supply": {
     "genesis_allocation_base_units": 12000000000000000,

@@ -48,7 +48,7 @@
   ],
   "format_version": 1,
   "network": "mainnet",
-  "network_id": "gensye-mainnet-v1",
+  "network_id": "gensye-mainnet-janus-ii-v1",
   "pending_values_policy": "Entries marked pending are incomplete reference cases; they are not executed conformance results.",
   "permanent_mainnet_genesis_hash": "000000087bfa6db2de961cecb63e0c3059ba47b2ac517bac6fb156f94b1f8d5a",
   "provenance": {
